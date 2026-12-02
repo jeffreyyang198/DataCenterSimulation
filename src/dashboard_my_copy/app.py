@@ -66,10 +66,10 @@ def create_app(data=None, *, presentation=False):
             html.Div(className='map-panel', children=[html.Div(id='map-note', className='map-note'),
                 dcc.Loading(dcc.Graph(id='map', className='main-map', config={'displaylogo': False, 'scrollZoom': True,
                     'modeBarButtonsToRemove': ['select2d', 'lasso2d'], 'toImageButtonOptions': {'format': 'png', 'filename': 'watershed_view', 'scale': 2}}), type='dot')]),
-            html.Aside(id='summary', className='detail-panel'),
+            html.Aside(className='detail-panel bars-panel', children=[
+                dcc.Graph(id='resource-bars', config={'displaylogo': False})]),
         ]),
-        html.Section(className='temporal-panel', children=[
-            dcc.Graph(id='resource-bars', config={'displaylogo': False})]),
+        html.Section(id='summary', className='detail-panel summary-wide'),
         html.Section(className='temporal-panel', children=[
             dcc.Graph(id='scenario-compare', config={'displaylogo': False}),
             html.P('Within a scenario every site grows at the same EPRI rate, so the electricity lines differ only in size '

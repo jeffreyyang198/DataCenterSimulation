@@ -180,7 +180,7 @@ def hypothetical_traces(data, state, hypo, placing):
     traces = []
     if placing and state:
         lat, lon = placement_grid(data, state)
-        traces.append(go.Scattermap(lat=lat, lon=lon, mode='markers',
+        traces.append(go.Scattermap(lat=lat.tolist(), lon=lon.tolist(), mode='markers',
             marker={'size': 9, 'color': HYPO_COLOR, 'opacity': 0.04},
             customdata=[['place', float(a), float(o)] for a, o in zip(lat, lon)],
             hovertemplate='Click to place a hypothetical site<br>%{lat:.2f}, %{lon:.2f}<extra></extra>',
@@ -237,18 +237,19 @@ def _pct(now, base):
 def resource_bars(data, selection):
     year, scenario = int(selection['selected_year']), selection['selected_scenario']
     series = selection_series(data, selection, scenario)
-    fig = make_subplots(rows=1, cols=3, horizontal_spacing=0.12,
-                        subplot_titles=['Temperature', 'Electricity', 'Water footprint'])
+    fig = make_subplots(rows=1, cols=3, horizontal_spacing=0.2,
+                        subplot_titles=['Temperature', 'Electricity', 'Water'])
     specs = [('temperature', ORANGE, 1, '°C', lambda v: f'{v:.1f} °C'),
              ('electricity', TEAL, 1e6, 'TWh', lambda v: number(v * 1e6, 'MWh')),
              ('water', BLUE, 1e6, 'million m³', lambda v: f'{v:,.2f} M m³')]
     for col, (key, colour, scale, unit, label) in enumerate(specs, start=1):
         values = series[key] / scale
         now, base = values.loc[year], values.loc[2023]
-        text = 'Not available' if pd.isna(now) else (f'{label(now)}<br>{_pct(now, base)}' if key != 'temperature'
-                                                    else f'{label(now)}<br>{now - base:+.1f} °C vs 2023')
+        text = 'Not available' if pd.isna(now) else (f'{label(now)}<br>{_pct(now, base).replace(" vs 2023", "")}'
+                                                    if key != 'temperature' else f'{label(now)}<br>{now - base:+.1f} °C')
         fig.add_trace(go.Bar(x=[unit], y=[0 if pd.isna(now) else now], marker_color=colour, text=[text],
-                             textposition='outside', cliponaxis=False, hoverinfo='skip', width=0.55), row=1, col=col)
+                             textposition='outside', cliponaxis=False, hoverinfo='skip', width=0.55,
+                             textfont={'size': 12}), row=1, col=col)
         if pd.notna(base):
             fig.add_hline(y=base, line_dash='dash', line_color=INK, row=1, col=col,
                           annotation_text='2023', annotation_position='bottom right')
@@ -257,9 +258,10 @@ def resource_bars(data, selection):
             top = values.max()
             low = values.min() - 2 if key == 'temperature' else 0
             fig.update_yaxes(range=[low, (top + 2) if key == 'temperature' else top * 1.3], row=1, col=col)
-    fig.update_layout(title=f'{scope_name(data, selection)} · {year} · dashed line = 2023',
-                      template='plotly_white', height=330, showlegend=False,
-                      margin={'l': 50, 'r': 20, 't': 70, 'b': 30},
+    fig.update_layout(title={'text': f'{scope_name(data, selection)} · {year}<br><sup>dashed line = 2023</sup>',
+                             'font': {'size': 15}},
+                      template='plotly_white', height=640, showlegend=False,
+                      margin={'l': 40, 'r': 10, 't': 90, 'b': 30},
                       font={'family': 'Arial, sans-serif', 'color': INK})
     return fig
 

@@ -67,3 +67,7 @@ footer { font-size:11px; color:var(--muted); line-height:1.6; margin:18px 5px; }
 .whatif-controls button { margin-left:0; width:fit-content; }
 .whatif-result h2 { font-size:19px; margin-top:0; }
 @media(max-width:1000px) { .whatif-panel { grid-template-columns:1fr; } }
+.bars-panel { padding:10px 8px; }
+.summary-wide { max-height:none; margin-top:18px; }
+.summary-wide .metrics-list { grid-template-columns:repeat(2, minmax(180px, 1.35fr) minmax(120px, 1fr)); }
+@media(max-width:1000px) { .summary-wide .metrics-list { grid-template-columns:1.35fr 1fr; } }

@@ -15,7 +15,11 @@ CLUSTER_COLORS = ['#226b7a', '#db9246', '#71678e']
 HOTSPOT_COLORS = {'persistent_hotspot': '#226b7a', 'emerging_hotspot': '#cc7335',
                   'rising_watchlist': '#71a5b4', 'existing_constrained': '#7c6998',
                   'lower_pressure': '#d5dfe1', 'not_assessable': '#a5a7a7'}
-LOCAL_MAP_STYLE = {'version': 8, 'sources': {}, 'layers': [
+# Diya's copy: 'sources' holds one empty GeoJSON source. With 'sources': {} the
+# empty object is lost on the way to the browser, MapLibre rejects the style
+# ("missing required property sources") and the map never redraws after the
+# first view, so clicking a state did not zoom in.
+LOCAL_MAP_STYLE = {'version': 8, 'sources': {'empty': {'type': 'geojson', 'data': {'type': 'FeatureCollection', 'features': []}}}, 'layers': [
     {'id': 'background', 'type': 'background', 'paint': {'background-color': '#fafbf8'}},
 ]}
 

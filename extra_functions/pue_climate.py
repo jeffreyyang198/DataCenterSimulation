@@ -36,7 +36,7 @@ Usage, from the repository root:
     python -m extra_functions.pue_climate --sites data/processed/master_sites.csv
 
 Author: Diya Patidar
-AI-assisted: yes (to be reviewed by Diya Patidar)
+
 """
 
 from __future__ import annotations

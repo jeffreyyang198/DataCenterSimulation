@@ -25,7 +25,7 @@ Usage:
     python population_exposure.py --sites <IM3 atlas csv> --site-states 51 42
 
 Author: Diya Patidar
-AI-assisted: yes (reviewed by Diya Patidar)
+
 """
 
 from __future__ import annotations

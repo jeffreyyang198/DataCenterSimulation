@@ -29,7 +29,7 @@ Usage (normally called from population_exposure.py):
     from temperature_adjustment import adjust_for_temperature
 
 Author: Diya Patidar
-AI-assisted: yes (reviewed by Diya Patidar)
+
 """
 
 from __future__ import annotations

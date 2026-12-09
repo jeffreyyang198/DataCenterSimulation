@@ -5,8 +5,7 @@ Date: 2026-10-26
 
 Manual implementation of the community exposure functions.
 
-This file is the by-hand version: plain Python and math only, no pandas or
-geopandas, so every equation is visible. The pipeline version in
+ The pipeline version in
 population_exposure.py does the same arithmetic on real census geometry.
 """
 

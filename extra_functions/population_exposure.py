@@ -46,7 +46,7 @@ from extra_functions.temperature_adjustment import adjust_for_temperature
 
 # Equal-area projection for the continental US. Distances are metres and
 # polygon areas are correct, which is required before any buffering. Doing
-# this work in raw latitude/longitude would silently produce wrong numbers,
+# this work in raw latitude/longitude would  produce wrong numbers,
 # because a "radius of 5" in degrees is several hundred kilometres.
 CONUS_ALBERS = "EPSG:5070"
 

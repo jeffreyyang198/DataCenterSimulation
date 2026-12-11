@@ -19,7 +19,7 @@
   ],
   "source_files": {
     "states": {
-      "path": "/Users/yeritmaryrodriguezdelgado/Desktop/data-center-community-impact/outputs/stateful_community_resource_simulation_2023_2030.csv",
+      "path": "outputs/stateful_community_resource_simulation_2023_2030.csv",
       "sha256": "3ebee63bb4fac6686c8640d68863d4158d5a303aa0164b921ad5f398b21dfdad",
       "columns": [
         "site_id",
@@ -48,7 +48,7 @@
       ]
     },
     "summary": {
-      "path": "/Users/yeritmaryrodriguezdelgado/Desktop/data-center-community-impact/outputs/stateful_community_resource_summary_2023_2030.csv",
+      "path": "outputs/stateful_community_resource_summary_2023_2030.csv",
       "sha256": "867668b1d7212a38766cc62f8fe4dd91384048eff80c09ed899f3b33a9f56ddb",
       "columns": [
         "year",
@@ -81,7 +81,7 @@
       ]
     },
     "huc": {
-      "path": "/Users/yeritmaryrodriguezdelgado/Desktop/data-center-community-impact/outputs/stateful_huc8_resource_simulation_2023_2030.csv",
+      "path": "outputs/stateful_huc8_resource_simulation_2023_2030.csv",
       "sha256": "b8da7b2f8b11c4d94aefffbe73ff83d282b2fdc400330b9210bebb3908f51638",
       "columns": [
         "huc8",
@@ -115,7 +115,7 @@
       ]
     },
     "aqueduct": {
-      "path": "/Users/yeritmaryrodriguezdelgado/Desktop/data-center-community-impact/outputs/stateful_aqueduct_resource_simulation_2023_2030.csv",
+      "path": "outputs/stateful_aqueduct_resource_simulation_2023_2030.csv",
       "sha256": "9dc6848405c4829f32ee6a3799d209823b0af6cb2bac7b4e4a0afd79fb219d23",
       "columns": [
         "pfaf_id",
@@ -153,7 +153,7 @@
       ]
     },
     "frames": {
-      "path": "/Users/yeritmaryrodriguezdelgado/Desktop/data-center-community-impact/outputs/simulation_animation_frames_2023_2030.csv",
+      "path": "outputs/simulation_animation_frames_2023_2030.csv",
       "sha256": "c9d2f5249e7ce3ddb4b8004c09a85ecac3d79bdd21dbda0dbdd386559296d6f2",
       "columns": [
         "year",
@@ -186,7 +186,7 @@
       ]
     },
     "master": {
-      "path": "/Users/yeritmaryrodriguezdelgado/Desktop/data-center-community-impact/data/processed/master_sites.csv",
+      "path": "data/processed/master_sites.csv",
       "sha256": "57617212817f4993c03b98fcd00d133310e0d66c985d74e3ed96d7ad2b734a53",
       "columns": [
         "site_id",
@@ -210,7 +210,7 @@
       ]
     },
     "huc_mapping": {
-      "path": "/Users/yeritmaryrodriguezdelgado/Desktop/data-center-community-impact/data/processed/master_sites_with_huc8.csv",
+      "path": "data/processed/master_sites_with_huc8.csv",
       "sha256": "e7a0f1159b37af4d580bdb3ef8f35afea75e8c5bffeff39d8176f5bd69b55895",
       "columns": [
         "site_id",
@@ -241,7 +241,7 @@
       ]
     },
     "aqueduct_mapping": {
-      "path": "/Users/yeritmaryrodriguezdelgado/Desktop/data-center-community-impact/data/processed/site_aqueduct_basins.csv",
+      "path": "data/processed/site_aqueduct_basins.csv",
       "sha256": "d6582353edb71c9b70e5d5aa71a6537a3c77162122ca5d2c01ca7720b3e843d4",
       "columns": [
         "site_id",
@@ -251,7 +251,7 @@
       ]
     },
     "population": {
-      "path": "/Users/yeritmaryrodriguezdelgado/Desktop/data-center-community-impact/data/processed/community_exposure_acs2023.csv",
+      "path": "data/processed/community_exposure_acs2023.csv",
       "sha256": "de323598201c2b2f85dcf1b815a4c5ec93d664ab0a4dc3eb9458648235256e59",
       "columns": [
         "site_id",
@@ -272,7 +272,7 @@
       ]
     },
     "nasa": {
-      "path": "/Users/yeritmaryrodriguezdelgado/Desktop/data-center-community-impact/data/raw/nasa/processed_data_2023_2030-1.csv",
+      "path": "data/raw/nasa/processed_data_2023_2030-1.csv",
       "sha256": "9e4a82ec6039a647535fe3e614d1414eae63cd9b5f5e8ad34f65b570c1cba1c6",
       "columns": [
         "site_id",
@@ -291,7 +291,7 @@
       ]
     },
     "unique_population": {
-      "path": "/Users/yeritmaryrodriguezdelgado/Desktop/data-center-community-impact/data/processed/stateful_unique_population_5km.csv",
+      "path": "data/processed/stateful_unique_population_5km.csv",
       "sha256": "f1269c489cc5ac3b9a1419c9e352d3677c03b72ff34f4bc970c0d88ce43789c1",
       "columns": [
         "group_type",
@@ -355,7 +355,7 @@
     1080
   ],
   "generation_date": "2026-11-11T23:19:33.086483+00:00",
-  "video": "/Users/yeritmaryrodriguezdelgado/Desktop/data-center-community-impact/outputs/animations/data_center_resource_pressure_2023_2030.mp4",
+  "video": "outputs/animations/data_center_resource_pressure_2023_2030.mp4",
   "video_verification": {
     "encoder": "Installed macOS AVFoundation / H.264 Main; FFmpeg unavailable",
     "codec": "avc1",
@@ -366,7 +366,7 @@
     "status": "passed",
     "width": 1920
   },
-  "gif": "/Users/yeritmaryrodriguezdelgado/Desktop/data-center-community-impact/outputs/animations/data_center_resource_pressure_2023_2030.gif",
+  "gif": "outputs/animations/data_center_resource_pressure_2023_2030.gif",
   "gif_metadata": {
     "fps": 10,
     "resolution": [
@@ -646,12 +646,12 @@
     "hotspot_callout": "Highest-WF real site coordinate within each highlighted HUC8"
   },
   "preview_frames": {
-    "opening": "/Users/yeritmaryrodriguezdelgado/Desktop/data-center-community-impact/outputs/animations/frame_2023.png",
-    "2026": "/Users/yeritmaryrodriguezdelgado/Desktop/data-center-community-impact/outputs/animations/frame_2026.png",
-    "2030": "/Users/yeritmaryrodriguezdelgado/Desktop/data-center-community-impact/outputs/animations/frame_2030.png",
-    "hotspots": "/Users/yeritmaryrodriguezdelgado/Desktop/data-center-community-impact/outputs/animations/frame_hotspots.png",
-    "contrast": "/Users/yeritmaryrodriguezdelgado/Desktop/data-center-community-impact/outputs/animations/frame_contrast.png",
-    "final": "/Users/yeritmaryrodriguezdelgado/Desktop/data-center-community-impact/outputs/animations/powerpoint_poster_frame.png"
+    "opening": "outputs/animations/frame_2023.png",
+    "2026": "outputs/animations/frame_2026.png",
+    "2030": "outputs/animations/frame_2030.png",
+    "hotspots": "outputs/animations/frame_hotspots.png",
+    "contrast": "outputs/animations/frame_contrast.png",
+    "final": "outputs/animations/powerpoint_poster_frame.png"
   },
   "baseline_metrics": {
     "year": 2023,

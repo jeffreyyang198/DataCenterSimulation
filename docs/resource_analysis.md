@@ -66,13 +66,13 @@ GIF. The nested `DataCenterSimulation/` and core model equations are unchanged.
 
 ## Stateful 2023–2030 simulation
 
-Use the existing `/Users/yeritmaryrodriguezdelgado/.venvs/data-center-impact`
+Use the existing `.venv`
 environment and run from this project root:
 
 ```sh
-MPLCONFIGDIR=/tmp/stateful-mpl /Users/yeritmaryrodriguezdelgado/.venvs/data-center-impact/bin/python -m src.analysis.stateful_community_simulation
-MPLCONFIGDIR=/tmp/stateful-mpl /Users/yeritmaryrodriguezdelgado/.venvs/data-center-impact/bin/python -m src.analysis.plot_stateful_community
-PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 /Users/yeritmaryrodriguezdelgado/.venvs/data-center-impact/bin/python -m pytest tests -q
+MPLCONFIGDIR=/tmp/stateful-mpl .venv/bin/python -m src.analysis.stateful_community_simulation
+MPLCONFIGDIR=/tmp/stateful-mpl .venv/bin/python -m src.analysis.plot_stateful_community
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest tests -q
 ```
 
 On first preparation, if no project climate input exists, supply the user's
@@ -453,7 +453,7 @@ for individual IM3 facilities.
 Use the existing environment, then launch the local Plotly Dash explorer:
 
 ```bash
-source /Users/yeritmaryrodriguezdelgado/.venvs/data-center-impact/bin/activate
+source .venv/bin/activate
 python3 -m src.dashboard.app
 ```
 

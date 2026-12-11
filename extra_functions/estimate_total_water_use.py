@@ -2,6 +2,10 @@ import os
 import pandas as pd
 import sys
 
+# WF is the water footprint in m³/MWh. WSF weights water by local scarcity
+# and is measured in m³-equivalent/MWh. The two averages below give each
+# subbasin equal weight. A particular site's footprint would instead use
+# its own subbasin's factor multiplied by its annual electricity in MWh.
 def estimate_total_water_use(csv_file_path: str) -> pd.DataFrame:
     """
     Input: File path string of the CSV file containing Table 3

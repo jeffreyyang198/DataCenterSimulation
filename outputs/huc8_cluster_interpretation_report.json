@@ -1,0 +1,45 @@
+{
+  "watersheds": 177,
+  "features": [
+    "energy_2030_mwh",
+    "scarcity_intensity_m3_eq_per_mwh",
+    "carbon_intensity_tonnes_per_mwh",
+    "prop_sites_high_water_stress",
+    "unique_population_within_5km",
+    "temperature_mean_2030_c",
+    "temperature_change_2023_2030_c"
+  ],
+  "cluster_sizes": {
+    "0": 26,
+    "1": 46,
+    "2": 105
+  },
+  "cluster_labels": {
+    "1": "Higher projected temperature change / lower electricity carbon intensity",
+    "2": "Higher electricity carbon intensity / lower projected temperature change",
+    "0": "Higher scarcity-weighted intensity / lower nearby population"
+  },
+  "cv_folds": 5,
+  "cv_balanced_accuracy": 0.9712,
+  "cv_confusion_matrix": [
+    [
+      24,
+      2,
+      0
+    ],
+    [
+      0,
+      46,
+      0
+    ],
+    [
+      0,
+      1,
+      104
+    ]
+  ],
+  "n_trees": 500,
+  "permutation_repeats": 30,
+  "seed": 42,
+  "note": "Random forest interpretation of existing KMeans groups; high accuracy is expected because KMeans was built from these same features."
+}

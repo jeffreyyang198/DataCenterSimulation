@@ -9,7 +9,9 @@ GRID_LOSS_PCT = 0.0
 EXCLUDE = ["AKMS", "HIMS"]
 LOCAL_RADIUS_KM = 50
 
-# creates a dataframe specific to the subregions.
+# Keep the facility demand fixed and change only its eGRID region.
+# Each row asks what one year of operation would emit there. Sort by CO2,
+# then compare each total with the lowest and median totals in the table.
 def compare_subregions(demand, egrid_sr, exclude=(), grid_loss_pct=0.0):
 
     rows = []
@@ -31,7 +33,9 @@ def compare_subregions(demand, egrid_sr, exclude=(), grid_loss_pct=0.0):
     return df
 
 
-# plots CO2 emissions according to subregions.
+# Read the ranked rows from compare_subregions() in their existing order.
+# Each bar is annual CO2 in thousands of metric tons. The median line
+# gives every region the same reference point in the saved figure.
 def plot_subregions(df, demand, path="co2_by_subregion.png"):
     
     fig, ax = plt.subplots(figsize=(9, 0.32 * len(df) + 1.5))

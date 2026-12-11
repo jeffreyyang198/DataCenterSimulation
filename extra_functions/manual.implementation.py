@@ -1,18 +1,9 @@
 import math
 
-#estimate_power_demand()
-
-# estimated data center power demand in megawatts
-# data center area in square feet from IM3
-# assumed power density, meaning watts required per square foot
-# convert watts to megawatts (1,000,000)
-# IM3 sqft represents facility/campus polygon surface area.
-# It is NOT assumed to equal usable floor area or IT floor area.
-# Estimate buildings only, using an explicit assumption.
-# IM3 building polygon area in ft2
-#  converting footprint into estimated gross floor area
-# critical IT power density in W/ft2 of gross floor area
-
+# Use this when the IT energy for a period is already known in MWh.
+# PUE is total facility energy divided by IT energy. At a PUE of 1.2,
+# every 1 MWh used by the servers takes 1.2 MWh at the facility meter.
+# Both energy values cover the same period.
 def estimate_facility_energy(it_energy_mwh, pue):
 
     if not math.isfinite(it_energy_mwh) or it_energy_mwh < 0:
@@ -29,6 +20,10 @@ def estimate_facility_energy(it_energy_mwh, pue):
 facilityenergy= estimate_facility_energy(it_energy_mwh=10000, pue=1.2)
 
 
+# The building example starts with the footprint IM3 measured in ft².
+# Footprint × area factor estimates gross floor area. Multiplying that area
+# by the assumed IT watts per ft² gives watts at full load. Divide by
+# 1,000,000 to get rated IT power in MW, the input to estimate_avg_it_power().
 def estimate_power_demand(im3_areasqft, effective_areafactor, power_density_perft2, site_type='building'):
 
     if site_type != 'building':
@@ -49,27 +44,12 @@ def estimate_power_demand(im3_areasqft, effective_areafactor, power_density_perf
     power_watts= (effective_area* power_density_perft2)
     
     return power_watts/1000000
-    
-    
 
 
-
-
-#IM3 gives A 
-#D and U are scenario assumptions; source citations still need verification
-
-
-
-
-#estimate_annual_energy()
-# estimated annual electricity use in MWh/year
-# estimated power demand in megawatts
-#  number of hours in one year is 8600
-# utilization/load factor, from 0 to 1
-# Separate load-factor calculation from the idle-power model.
-
-
-
+# The simple load-factor calculation takes power in MW before utilization.
+# Annual MWh = power_mw × utilization × 8,760. Giving it the average IT
+# power from the idle calculation would count utilization twice.
+# The sources for the assumed utilization and power density still need checking.
 def estimate_annual_energy(power_mw, utilization):
 
     hours_year=8760
@@ -85,6 +65,10 @@ def estimate_annual_energy(power_mw, utilization):
     return (power_mw*hours_year*utilization)
 
 
+# In the building example, some of the rated power is drawn even at zero load.
+# Idle MW = rated MW × idle_fraction. Utilization applies to the gap between
+# idle and full load. With 2 MW idle and 10 MW rated, half load draws 6 MW.
+# That average IT power is what estimate_annual_facility_energy() takes next.
 def estimate_avg_it_power( ratedpower_mw, utilization, idle_fraction):
 
     if not math.isfinite(ratedpower_mw) or ratedpower_mw<0:
@@ -102,6 +86,10 @@ def estimate_avg_it_power( ratedpower_mw, utilization, idle_fraction):
     
     return avg_power_mw
 
+# The previous step gives average IT power in MW for the servers alone.
+# Multiplying by PUE brings in cooling and the rest of the facility overhead.
+# Annual facility MWh = average IT MW × PUE × 8,760 hours.
+# This is the final electricity estimate in the building example below.
 def estimate_annual_facility_energy(avg_it_powermw, pue):
 
     hour_year=8760

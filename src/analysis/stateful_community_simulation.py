@@ -233,7 +233,7 @@ def build_artifacts(nasa_source=None, *, baseline_pue=False):
     metadata=dict(created_utc=datetime.now(timezone.utc).isoformat(),climate_path=str(climate_path.relative_to(ROOT)),
         input_sha256={str(p.relative_to(ROOT)):digest(p) for p in inputs},
         implementation_sha256={str(p.relative_to(ROOT)):digest(p) for p in [
-            ROOT/'src/model/stateful_community.py',ROOT/'src/analysis/stateful_community_simulation.py',
+            ROOT/'src/model/temporal/stateful_community.py',ROOT/'src/analysis/stateful_community_simulation.py',
             ROOT/'src/analysis/plot_stateful_community.py',ROOT/'docs/data_sources.md']},
         direct_water_coefficient=dict(value=1.8,unit='m3/MWh',
             source='Supplied Siddik supplementary notebook Estimating_WF_CF_WSF_of_data_centers.html',

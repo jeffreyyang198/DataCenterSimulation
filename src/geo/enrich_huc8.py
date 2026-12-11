@@ -144,7 +144,7 @@ def main() -> None:
     parser.add_argument('--boundaries', type=Path, required=True)
     parser.add_argument('--layer', help='HUC8 layer name, e.g. WBDHU8')
     parser.add_argument('--master', type=Path, default=ROOT / 'data/processed/master_sites.csv')
-    parser.add_argument('--table3', type=Path, default=ROOT / 'data/processed/table3.csv')
+    parser.add_argument('--table3', type=Path, default=ROOT / 'data/reference/siddik/table3.csv')
     parser.add_argument('--output', type=Path, default=ROOT / 'data/processed/master_sites_with_huc8.csv')
     args = parser.parse_args()
     report_path = args.output.with_name(args.output.stem + '_report.json')

@@ -32,7 +32,9 @@ LB_PER_METRIC_TON = 2204.62
 LB_PER_SHORT_TON = 2000.0
 
 
-# load the data.
+# Each row describes one eGRID region. Keep its pollution rates in lb/MWh,
+# annual generation in MWh, and generating capacity in MW. The region code
+# becomes the index so both impact calculations can look up the same row.
 def load_egrid_subregions(path=EGRID_FILE, suffix=EGRID_YEAR_SUFFIX):
 
     df = pd.read_excel(path, sheet_name=f"SRL{suffix}", header=1)
@@ -41,6 +43,9 @@ def load_egrid_subregions(path=EGRID_FILE, suffix=EGRID_YEAR_SUFFIX):
     return df.set_index("subregion")
 
 
+# Each plant needs coordinates and a region code for the nearest-plant lookup.
+# Drop rows missing any of those three fields. The remaining points give
+# find_subregion() a fallback when no region polygon contains the site.
 def load_egrid_plants(path=EGRID_FILE, suffix=EGRID_YEAR_SUFFIX):
     
     df = pd.read_excel(path, sheet_name=f"PLNT{suffix}", header=1)
@@ -49,7 +54,9 @@ def load_egrid_plants(path=EGRID_FILE, suffix=EGRID_YEAR_SUFFIX):
     return df.dropna(subset=["lat", "lon", "subregion"])
 
 
-# read EIA860 data.
+# Several generators can belong to one plant. Add their MW by plant,
+# technology and fuel, then attach the plant coordinates to each group.
+# Those rows let calculate_grid_burden() total the capacity near a site.
 def load_eia860(plant_path=EIA860_PLANT_FILE, gen_path=EIA860_GEN_FILE):
     
     plants = pd.read_excel(plant_path, sheet_name="Plant", header=1)
@@ -73,7 +80,9 @@ def load_eia860(plant_path=EIA860_PLANT_FILE, gen_path=EIA860_GEN_FILE):
     return out.dropna(subset=["lat", "lon"])
 
 
-# helper function to calculate latitude and longitude values.
+# Start with one site and two Series holding the plant latitudes and longitudes.
+# The haversine formula measures the distance along the Earth's surface.
+# It gives one distance in km per plant, keeping the index for later lookups.
 def haversine_km(lat1, lon1, lat2, lon2):
     
     r = 6371.0
@@ -89,7 +98,9 @@ def haversine_km(lat1, lon1, lat2, lon2):
     return 2 * r * a.apply(lambda x: math.asin(math.sqrt(x)))
 
 
-# define the eGRID subregions.
+# First look for a region polygon containing the site point. If that search
+# misses or no map was supplied, use the region of the closest eGRID plant.
+# Return the region code and lookup method so the approximation stays visible.
 def find_subregion(lat, lon, egrid_plants=None, shapefile=None):
     
     if shapefile:
@@ -107,7 +118,10 @@ def find_subregion(lat, lon, egrid_plants=None, shapefile=None):
     return egrid_plants.loc[d.idxmin(), "subregion"], "nearest_plant (approximate)"
 
 
-# estimation of the energy demand.
+# With IT MW or floor area × power density, PUE gives peak facility MW.
+# Annual MWh = peak MW × 8,760 × load factor. With only floor area,
+# annual kWh per square foot gives energy first, then peak MW is inferred.
+# Both paths return the two quantities used for the grid comparison.
 def estimate_demand(mw=None, sqft=None, building_type="commercial_average",
                     eui_kwh_per_sqft=None, w_per_sqft=None,
                     load_factor=1.0, pue=1.0):
@@ -134,7 +148,9 @@ def estimate_demand(mw=None, sqft=None, building_type="commercial_average",
     return {"peak_mw": peak_mw, "annual_mwh": annual_mwh, "demand_method": method}
 
 
-# emissions estimation function.
+# Start with the annual MWh delivered to the facility. At 5% grid loss,
+# the grid must generate delivered MWh / 0.95. Multiply generated MWh by
+# each regional rate in lb/MWh, then convert the carbon totals to tons.
 def estimate_emissions(annual_mwh, subregion, egrid_sr, grid_loss_pct=0.0):
     
     sr = egrid_sr.loc[subregion]
@@ -155,7 +171,10 @@ def estimate_emissions(annual_mwh, subregion, egrid_sr, grid_loss_pct=0.0):
     }
 
 
-# energy burden of the grid.
+# Compare annual MWh with regional generation and peak MW with capacity.
+# For the local share, the denominator is the summed plant capacity inside
+# the radius. A zero denominator leaves that percentage unknown. Nearby
+# capacity describes the area and does not identify the facility's supplier.
 def calculate_grid_burden(peak_mw, annual_mwh, lat, lon, subregion, egrid_sr, eia860, radius_km=50):
     
     sr = egrid_sr.loc[subregion]
@@ -178,7 +197,9 @@ def calculate_grid_burden(peak_mw, annual_mwh, lat, lon, subregion, egrid_sr, ei
     }
 
 
-# determines the emissions based on facility.
+# Demand tells us how much electricity to account for. The location picks
+# the regional rates. Pass annual MWh to emissions and both demand values
+# to grid burden, then collect their results under the same facility name.
 def analyze_facility(name, lat, lon, egrid_sr, egrid_plants, eia860, shapefile=None, grid_loss_pct=0.0, radius_km=50, **demand_kwargs):
     
     demand = estimate_demand(**demand_kwargs)

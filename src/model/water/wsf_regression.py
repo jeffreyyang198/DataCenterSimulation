@@ -113,8 +113,8 @@ def run_wsf_regression(
 def main():
     root = Path(__file__).resolve().parents[3]
 
-    table1_path = root / "extra_functions/table1.csv"
-    table3_path = root / "extra_functions/table3.csv"
+    table1_path = root / "data/reference/siddik/table1.csv"
+    table3_path = root / "data/reference/siddik/table3.csv"
 
     output = (
         root / "outputs/figures/water/"

@@ -1,11 +1,36 @@
-# Project documentation
+# Scientific Documentation
 
-- [Architecture](architecture.md) follows the data from GeoPandas operations through modeling and the dashboard.
-- [Methodology](methodology.md) gives the equations, assumptions and coverage rules.
-- [Implementation highlights](implementation_highlights.md) identifies the Python code behind the methods and application.
-- [Data inventory](../data/README.md) gives expected source paths. [Data provenance](data_sources.md) records units, sources and joins.
-- [Results](results.md) summarizes the current climate-adjusted run and identifies figures from earlier runs.
-- [Limitations](limitations.md) explains the boundaries of interpretation.
-- [Reproduction workflows](resource_analysis.md), [HUC8 methods](huc8_analysis.md) and [dashboard methods](dashboard.md) give subsystem details.
-- [Presentation rehearsal](presentation_demo.md) provides the offline demo sequence.
-- [GitHub manifest](github_manifest.md) explains what is proposed for the shared repository.
+Welcome! This directory contains the scientific background,
+implementation details, results, and validation procedures
+for our data center community impact project.
+
+## Scientific Background
+
+- [Mathematical methodology](methodology.md)
+- [Data sources and provenance](data_sources.md)
+- [Computational architecture](architecture.md)
+
+## Scientific Models
+
+- [Facility energy modeling](../src/model/energy/)
+- [Climate-adjusted PUE](../src/model/climate/)
+- [Temporal modeling](../src/model/temporal/)
+- [Environmental accounting](../src/impact/)
+- [Electricity regression and uncertainty](../src/model/electricity/)
+- [Water scarcity regression](../src/model/water/)
+- [Watershed characterization](../src/model/watershed/)
+
+## Usage
+
+- [Getting started](../README.md)
+- [Scientific examples](../examples/)
+- [Resource analysis workflow](resource_analysis.md)
+- [Electricity research](../electricity_prediction/)
+- [Interactive dashboard](../src/dashboard/)
+
+## Results and Validation
+
+- [Scientific results](results.md)
+- [Results and figures](../outputs/README.md)
+- [Scientific validation](validation.md)
+- [Interpretation limitations](limitations.md)

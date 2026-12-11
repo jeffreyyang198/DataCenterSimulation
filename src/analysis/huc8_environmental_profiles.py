@@ -12,7 +12,7 @@ import pandas as pd
 import geopandas as gpd
 import pyogrio
 
-from src.model.huc8_profiles import (
+from src.model.watershed.huc8_profiles import (
     PAIRS,KEYS,SHORTLIST,DIMENSIONS,WEIGHTS,FRIENDLY,
     aggregate_profiles,feature_table,preprocess,cluster_and_pca,crpi,
     rank_robustness,hotspot_trajectories,unique,
@@ -176,7 +176,7 @@ def run_analysis():
         crpi=index_meta,aggregation_checks=aggregation_checks,seed=42,
         package_versions={name:importlib.metadata.version(name) for name in ['numpy','pandas','scipy','scikit-learn','geopandas']},
         input_sha256={str(path.relative_to(ROOT)):sha(path) for path in paths.values()},
-        code_sha256={str(path.relative_to(ROOT)):sha(path) for path in [Path(__file__),ROOT/'src/model/huc8_profiles.py']},
+        code_sha256={str(path.relative_to(ROOT)):sha(path) for path in [Path(__file__),ROOT/'src/model/watershed/huc8_profiles.py']},
         created_utc=datetime.now(timezone.utc).isoformat(),
         constraints='No supervised target, causal mechanism inference, harm probability, exposed-population label or development recommendation',
         scenarios={key:dict(epri=value[0],aqueduct=value[1],nasa='SSP2-4.5',n_models=1) for key,value in PAIRS.items()})

@@ -26,3 +26,12 @@ outputs/dashboard/programmatic_checks.txt
 *.log
 *.code-workspace
 /outputs/climate_pue/temporal_emissions_2023_2030.csv
+
+# Unrelated peptide and PAMPA research artifacts
+/outputs/matched_parent_series.csv
+/outputs/parent_split.csv
+/outputs/peptide_backbone_annotations.csv
+/outputs/peptides_with_split.csv
+/outputs/single_edit_pairs.csv
+/outputs/test_pampa_*.csv
+/outputs/validation_pampa_*.csv

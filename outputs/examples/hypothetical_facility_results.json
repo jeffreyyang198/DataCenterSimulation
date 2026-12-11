@@ -1,0 +1,85 @@
+{
+  "inputs": {
+    "footprint_sqft": 150000,
+    "floor_area_multiplier": 1.0,
+    "power_density_w_sqft": 150,
+    "utilization": 0.65,
+    "idle_fraction": 0.3,
+    "baseline_pue": 1.4,
+    "building_age": 25,
+    "hypothetical_cdd": 2000,
+    "annual_growth_rate": 0.05
+  },
+  "engineering_model": {
+    "rated_it_power_mw": 22.5,
+    "idle_it_power_mw": 6.75,
+    "average_it_power_mw": 16.9875,
+    "baseline_facility_power_mw": 23.7825,
+    "baseline_energy_mwh": 208334.69999999998,
+    "climate_coefficient": 0.28914221275282004,
+    "reference_cdd": 1299.1827394725765,
+    "adjusted_pue": 1.462388714778194,
+    "adjusted_facility_power_mw": 24.84232829229457,
+    "adjusted_energy_mwh": 217618.79584050045,
+    "energy_increase_pct": 4.4563367698710055
+  },
+  "temporal_projection": [
+    {
+      "year": 2023,
+      "annual_energy_mwh": 217618.79584050045,
+      "cumulative_energy_mwh": 217618.79584050045
+    },
+    {
+      "year": 2024,
+      "annual_energy_mwh": 228499.73563252547,
+      "cumulative_energy_mwh": 446118.5314730259
+    },
+    {
+      "year": 2025,
+      "annual_energy_mwh": 239924.72241415174,
+      "cumulative_energy_mwh": 686043.2538871777
+    },
+    {
+      "year": 2026,
+      "annual_energy_mwh": 251920.95853485935,
+      "cumulative_energy_mwh": 937964.212422037
+    },
+    {
+      "year": 2027,
+      "annual_energy_mwh": 264517.00646160234,
+      "cumulative_energy_mwh": 1202481.2188836394
+    },
+    {
+      "year": 2028,
+      "annual_energy_mwh": 277742.8567846825,
+      "cumulative_energy_mwh": 1480224.075668322
+    },
+    {
+      "year": 2029,
+      "annual_energy_mwh": 291629.99962391664,
+      "cumulative_energy_mwh": 1771854.0752922385
+    },
+    {
+      "year": 2030,
+      "annual_energy_mwh": 306211.4996051125,
+      "cumulative_energy_mwh": 2078065.574897351
+    }
+  ],
+  "electricity_regression": {
+    "observations": 281,
+    "property_groups": 133,
+    "predicted_grid_mwh": 28498.809649074556,
+    "average_grid_mw": 3.253288772725406,
+    "lower_grid_mwh": 2626.6099574847435,
+    "upper_grid_mwh": 309213.0786681153,
+    "nominal_coverage": 0.9,
+    "support_status": "within_marginal_ranges_only"
+  },
+  "regional_burden": {
+    "baseline_grid_mwh": 1000000,
+    "lower_increment_pct": 0.2626609957484744,
+    "central_increment_pct": 2.849880964907456,
+    "upper_increment_pct": 30.92130786681153
+  },
+  "interpretation": "Engineering estimates represent total facility electricity. Regression estimates represent grid-purchased electricity. The facility inputs, growth rate and regional baseline are illustrative assumptions, not measured facility conditions."
+}

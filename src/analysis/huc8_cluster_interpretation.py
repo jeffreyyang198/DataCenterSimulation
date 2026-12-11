@@ -1,5 +1,5 @@
 # Interpret the existing HUC8 KMeans clusters with a random forest
-# Run from the roo directory: python3 -m src.analysis.huc8_cluster_interpretation
+# Run from the root directory: python3 -m src.analysis.huc8_cluster_interpretation
 from __future__ import annotations
 
 import json

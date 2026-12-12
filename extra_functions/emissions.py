@@ -35,7 +35,7 @@ EG_PL = {"plant_id": "ORISPL", "name": "PNAME", "lat": "LAT", "lon": "LON", "sub
 E860_PLANT = {"plant_id": "Plant Code", "name": "Plant Name", "state": "State",
               "lat": "Latitude", "lon": "Longitude",
               "ba": "Balancing Authority Code"}
-
+# convert metric tons to kilotons (thousands of metric tons) for cleaner x-axis labels
 E860_GEN = {"plant_id": "Plant Code", "capacity_mw": "Nameplate Capacity (MW)", "technology": "Technology", "fuel": "Energy Source 1"}
 
 # Electricity in kWh per square foot per year.
@@ -50,7 +50,7 @@ LB_PER_SHORT_TON = 2000.0
 # annual generation in MWh, and generating capacity in MW. The region code
 # becomes the index so both impact calculations can look up the same row.
 def load_egrid_subregions(path=EGRID_FILE, suffix=EGRID_YEAR_SUFFIX):
-
+# cleanest (lo) and dirtiest (hi) subregions for quick inspection
     df = pd.read_excel(path, sheet_name=f"SRL{suffix}", header=1)
     df = df[list(EG_SR.values())].rename(columns={v: k for k, v in EG_SR.items()})
     
@@ -98,7 +98,7 @@ def load_eia860(plant_path=EIA860_PLANT_FILE, gen_path=EIA860_GEN_FILE):
 # The haversine formula measures the distance along the Earth's surface.
 # It gives one distance in km per plant, keeping the index for later lookups.
 def haversine_km(lat1, lon1, lat2, lon2):
-    
+    #R = 6371.0 (Earth's mean radius in km) and the central angle formula 2 * asin(sqrt(a))
     r = 6371.0
     lat1, lon1 = math.radians(lat1), math.radians(lon1)
     lat2 = lat2.apply(math.radians) if hasattr(lat2, "apply") else math.radians(lat2)
@@ -161,6 +161,16 @@ def estimate_demand(mw=None, sqft=None, building_type="commercial_average",
     
     return {"peak_mw": peak_mw, "annual_mwh": annual_mwh, "demand_method": method}
 
+# estimate_emissions()
+#
+# MWh_consumed = electricity delivered to the facility meter, in MWh/yr
+# L_grid = regional grid gross loss fraction (power lost in transmission/distribution)
+# MWh_generated = total electricity power plants must generate to cover meter load + line losses:
+#                 MWh_consumed / (1 - L_grid)
+# R_co2, R_co2e = regional emission factors for pure CO2 and CO2-equivalent (lb/MWh)
+# R_nox, R_so2 = regional emission factors for nitrogen oxides and sulfur dioxide (lb/MWh)
+# 2204.62262 = conversion factor from pounds (lb) to metric tons (1 metric ton = 2,204.62 lb)
+
 
 # Start with the annual MWh delivered to the facility. At 5% grid loss,
 # the grid must generate delivered MWh / 0.95. Multiply generated MWh by
@@ -183,6 +193,15 @@ def estimate_emissions(annual_mwh, subregion, egrid_sr, grid_loss_pct=0.0):
         "nox_lb": mwh_generated * sr["nox_lb_mwh"],
         "so2_lb": mwh_generated * sr["so2_lb_mwh"],
     }
+
+# calculate_grid_burden()
+#
+# d_km = great-circle (Haversine) distance from the facility to each power plant, in km
+# R_search = search radius around the facility for local grid analysis (default = 50 km)
+# Cap_local = sum of nameplate capacity (MW) of all operable generators within R_search
+# Cap_subregion = total nameplate capacity (MW) across the entire eGRID subregion
+# Gen_subregion = total annual net electricity generation (MWh) across the subregion
+# Burden_pct = facility demand expressed as a % of local/regional capacity or generation
 
 
 # Compare annual MWh with regional generation and peak MW with capacity.

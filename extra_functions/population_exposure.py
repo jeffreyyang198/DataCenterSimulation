@@ -15,7 +15,7 @@ edge of a large rural tract can sit 500 m from a dense neighbourhood in the
 next tract over; the containing-tract number misses those people entirely.
 Areal apportionment assumes population is spread evenly within each tract,
 which is not true, but it is a standard approximation and is documented as a
-limitation rather than hidden.
+limitation .
 
 Inputs are read from local files when present and downloaded otherwise, so
 the script runs without any manual setup.
@@ -74,7 +74,7 @@ def find_column(frame, candidates, label):
 
     Matching ignores case and surrounding whitespace. Raises SystemExit with
     the available column names if nothing matches, so that an unexpected file
-    layout fails loudly instead of being guessed at.
+    layout fails  instead of being guessed at.
     """
     normalised = {str(col).strip().lower(): col for col in frame.columns}
     for candidate in candidates:
@@ -96,7 +96,7 @@ def load_sites(path):
     """Load data center sites as a GeoDataFrame of points in EPSG:5070.
 
     Accepts either the team's cleaned master_sites.csv or a raw IM3 Atlas
-    export. Column names are discovered rather than assumed. Returns a
+    export. Column names are discovered. Returns a
     GeoDataFrame with columns site_id, state_fips (may be blank) and geometry.
     """
     path = Path(path)

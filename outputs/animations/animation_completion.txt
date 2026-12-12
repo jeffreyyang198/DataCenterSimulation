@@ -10,10 +10,10 @@ Years:
 2023–2030
 
 Animation:
-/Users/yeritmaryrodriguezdelgado/Desktop/data-center-community-impact/outputs/animations/data_center_resource_pressure_2023_2030.mp4
+outputs/animations/data_center_resource_pressure_2023_2030.mp4
 
 GIF:
-/Users/yeritmaryrodriguezdelgado/Desktop/data-center-community-impact/outputs/animations/data_center_resource_pressure_2023_2030.gif
+outputs/animations/data_center_resource_pressure_2023_2030.gif
 
 Resolution:
 1920 × 1080
@@ -53,12 +53,12 @@ Hotspots displayed:
 Contrast HUC8 groups: 17020015, 15010015
 
 Static preview frames:
-/Users/yeritmaryrodriguezdelgado/Desktop/data-center-community-impact/outputs/animations/frame_2023.png
-/Users/yeritmaryrodriguezdelgado/Desktop/data-center-community-impact/outputs/animations/frame_2026.png
-/Users/yeritmaryrodriguezdelgado/Desktop/data-center-community-impact/outputs/animations/frame_2030.png
-/Users/yeritmaryrodriguezdelgado/Desktop/data-center-community-impact/outputs/animations/frame_hotspots.png
-/Users/yeritmaryrodriguezdelgado/Desktop/data-center-community-impact/outputs/animations/frame_contrast.png
-/Users/yeritmaryrodriguezdelgado/Desktop/data-center-community-impact/outputs/animations/powerpoint_poster_frame.png
+outputs/animations/frame_2023.png
+outputs/animations/frame_2026.png
+outputs/animations/frame_2030.png
+outputs/animations/frame_hotspots.png
+outputs/animations/frame_contrast.png
+outputs/animations/powerpoint_poster_frame.png
 
 Tests:
 106 passed

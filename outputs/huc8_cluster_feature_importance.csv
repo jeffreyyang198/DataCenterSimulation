@@ -1,0 +1,8 @@
+feature,feature_name,permutation_importance_mean,permutation_importance_std,impurity_importance,rank
+scarcity_intensity_m3_eq_per_mwh,Scarcity-weighted water intensity,0.2919705897966768,0.02650636834303711,0.286714743817765,1
+temperature_change_2023_2030_c,Temperature change 2023-2030,0.26997168692820867,0.021679334350235027,0.27484434375019917,2
+prop_sites_high_water_stress,Share of sites in high water stress,0.03770186335403725,0.00940064793632575,0.1021771291700136,3
+carbon_intensity_tonnes_per_mwh,Electricity carbon intensity,0.006478030825856932,0.004465588651373289,0.16222064918772974,4
+unique_population_within_5km,Population within 5 km,0.00042735042735042583,0.0023013524816814035,0.05070244462760595,5
+energy_2030_mwh,Electricity demand (2030),0.0,0.0,0.03165764216629239,6
+temperature_mean_2030_c,Mean temperature (2030),0.0,0.0,0.09168304728039403,7

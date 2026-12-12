@@ -15,7 +15,7 @@ import geopandas as gpd
 import numpy as np
 import pandas as pd
 
-from src.model.huc8_profiles import FRIENDLY
+from src.model.watershed.huc8_profiles import FRIENDLY
 
 ROOT=Path(__file__).resolve().parents[2];OUT=ROOT/'outputs';FIG=OUT/'figures'
 PALETTE=['#216478','#d18b40','#6b638c','#4b806a','#ba6158','#7d714b','#6b9298','#9b7191']

@@ -15,7 +15,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from extra_functions.pue_climate import estimate_k, load_observed_pue, site_pue
+from manual_functions.pue_climate import estimate_k, load_observed_pue, site_pue
 
 
 def facilities(rows):

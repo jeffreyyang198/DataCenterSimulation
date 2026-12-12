@@ -41,7 +41,7 @@ def main():
         'data/raw/epri/EPRI_2024_Projections.xlsx',
         'data/processed/master_sites.csv',
         'data/processed/master_sites_with_huc8.csv',
-        'data/processed/table3.csv',
+        'data/reference/siddik/table3.csv',
         'data/processed/energy_scenarios/floor_area_1.0/low_ai_inference.csv',
         'data/processed/community_exposure.csv',
         'src/pipeline/community_resource_pressure.py',

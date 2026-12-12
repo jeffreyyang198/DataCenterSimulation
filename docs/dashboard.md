@@ -3,7 +3,7 @@
 Activate the existing environment and run from the repository root:
 
 ```bash
-source /Users/yeritmaryrodriguezdelgado/.venvs/data-center-impact/bin/activate
+source .venv/bin/activate
 python3 -m src.dashboard.app
 ```
 

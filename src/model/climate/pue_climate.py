@@ -33,7 +33,7 @@ model assumes; k is a straight-line fit, and is applied to sites relative to a
 different reference climate than the one it was fitted around.
 
 Usage, from the repository root:
-    python -m extra_functions.pue_climate --sites data/processed/master_sites.csv
+    python -m manual_functions.pue_climate --sites data/processed/master_sites.csv
 
 Author: Diya Patidar
 
@@ -50,8 +50,8 @@ import geopandas as gpd
 import numpy as np
 import pandas as pd
 
-from extra_functions import population_exposure_manual as manual
-from extra_functions.population_exposure import load_sites
+from manual_functions import population_exposure_manual as manual
+from manual_functions.population_exposure import load_sites
 from .temperature_adjustment import (
     BASE_PUE,
     CONUS_ALBERS,

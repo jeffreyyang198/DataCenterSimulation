@@ -4,7 +4,7 @@
 
 ## Source
 
-`src/clean/`, `src/geo/`, `src/model/`, `src/impact/`, `src/pipeline/`, `src/analysis/`, `src/validation/`, `src/visualization/` and `extra_functions/` support the scientific workflow. Existing imports and entry points retain their paths. `build_database.py` is the compatibility entry point. `requirements.txt` identifies the tested dependencies.
+`src/clean/`, `src/geo/`, `src/model/`, `src/impact/`, `src/pipeline/`, `src/analysis/`, `src/validation/`, `src/visualization/` and `manual_functions/` support the scientific workflow. Existing imports and entry points retain their paths. `build_database.py` is the compatibility entry point. `requirements.txt` identifies the tested dependencies.
 
 ## Tests
 

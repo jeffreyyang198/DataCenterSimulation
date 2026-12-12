@@ -2,7 +2,21 @@ import math
 import pandas as pd
 import geopandas as gpd
 from shapely.geometry import Point
-
+# estimate_demand()
+#
+# MW_peak = peak electrical power drawn by the facility, in megawatts (MW)
+# MWh_annual = total electricity consumed over a full year (8,760 hours), in MWh
+# IT_MW = critical IT computing load of the data center, in MW
+# PUE = Power Usage Effectiveness (total facility power / IT equipment power; >= 1.0)
+# LF = load factor (average load divided by peak load, 0.0 to 1.0)
+# A = floor area of the facility, in square feet (sqft)
+# D_w = IT power density, in watts per square foot (W/sqft)
+# EUI = Energy Use Intensity, in kWh per square foot per year (kWh/sqft/yr)
+#
+# Depending on available inputs, demand is calculated via one of three paths:
+#   1. Known IT MW:  MW_peak = IT_MW * PUE;  MWh_annual = MW_peak * 8760 * LF
+#   2. Area + W/sqft: IT_MW = (A * D_w) / 1e6; then same as path 1
+#   3. Area + EUI:   MWh_annual = (A * EUI) / 1000; MW_peak = MWh_annual / (8760 * LF)
 # dataset variables.
 EGRID_FILE = "egrid2023_data_rev2.xlsx"
 EGRID_YEAR_SUFFIX = "23"

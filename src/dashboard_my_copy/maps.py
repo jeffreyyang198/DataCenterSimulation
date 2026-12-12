@@ -1,6 +1,12 @@
 """Plotly maps use local GeoJSON and a tile-free background (no API token).
 
 Diya's copy: map_figure also draws the hypothetical-site layer (extras.py).
+This is the copy deployed on Render (datacentersimulation.onrender.com).
+
+Author (this copy and every change marked "Diya's copy"): Diya Patidar
+Copied from: src/dashboard/maps.py by Yeritmary Rodriguez Delgado
+AI-assisted: yes (to be reviewed by Diya Patidar)
+Human reviewer: Diya Patidar
 """
 import math
 import numpy as np
@@ -60,6 +66,12 @@ def map_figure(data, selection, hypo=None, placing=False):
         marker={'line': {'color': '#a9b8b9', 'width': .7}, 'opacity': 1},
         customdata=[['state', r.state_abbr, r.state_name, int(counts.iloc[i])] for i, r in enumerate(states.itertuples())],
         hovertemplate='<b>%{customdata[2]}</b><br>%{customdata[3]} mapped site records<extra>Click to explore</extra>',
+        # Diya's copy: once a state is open, the state layer ignores hover and clicks, so a
+        # click inside a watershed reaches the watershed instead of the state underneath
+        # (where shapes overlap, Plotly gave the click to this first trace). On the U.S.
+        # view (no state yet) it still answers clicks. To change state from a state view,
+        # use the State dropdown or "Reset to U.S.".
+        hoverinfo='skip' if state else None,
         colorbar={'title': 'Mapped sites', 'thickness': 13, 'len': .65}, name='States', showlegend=False,
     ))
     center, zoom = {'lon': -99, 'lat': 38}, 2.65
@@ -160,11 +172,15 @@ def map_figure(data, selection, hypo=None, placing=False):
         for trace in hypothetical_traces(data, state, hypo, placing):
             fig.add_trace(trace)
     large = selection.get('projector', False)
+    # Diya's copy: clickmode is 'event', not 'event+select'. With 'event+select' a
+    # click also "selected" the clicked shape and Plotly faded every other shape,
+    # so the watersheds and sites looked washed out after clicking a state.
+    # Clicks still reach callbacks.py the same way; nothing reads the selection.
     fig.update_layout(map={'style': LOCAL_MAP_STYLE, 'center': center, 'zoom': zoom},
                       margin={'l': 0, 'r': 0, 't': 0, 'b': 0}, paper_bgcolor='#fafbf8',
                       font={'family': 'Arial, sans-serif', 'color': '#203a43', 'size': 16 if large else 13},
                       legend={'orientation': 'h', 'y': -.02, 'x': 0, 'font': {'size': 14 if large else 11}},
-                      uirevision=f'{state}-{huc}-{selection.get("lower_only")}', clickmode='event+select')
+                      uirevision=f'{state}-{huc}-{selection.get("lower_only")}', clickmode='event')
     return fig
 
 

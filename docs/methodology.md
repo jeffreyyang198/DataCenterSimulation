@@ -19,7 +19,7 @@ The NOAA model derives cooling-degree-day (CDD) climatology from historical dail
 PUEᵢ = 1 + 0.40 × max(0, 1 + k × (CDDᵢ − CDDref) / CDDref)
 ```
 
-The annual simulation carries that same site PUE across years. The energy model uses the workload PUE when fitted site data are unavailable. [PUE fit and inputs](../extra_functions/pue_climate.py)
+The annual simulation carries that same site PUE across years. The energy model uses the workload PUE when fitted site data are unavailable. [PUE fit and inputs](../manual_functions/pue_climate.py)
 
 ## 2023–2030 growth and impact accounting
 

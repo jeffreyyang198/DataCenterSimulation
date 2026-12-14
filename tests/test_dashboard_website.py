@@ -86,6 +86,16 @@ def test_trend_panel_follows_the_selection(dashboard_data):
                                                           'selected_huc8': '15050100'}).layout.title.text
 
 
+def test_saved_regression_matches_a_fresh_run():
+    import json
+    from pathlib import Path
+    from src.dashboard_website import wsf_fit
+    saved = json.loads(Path(wsf_fit.OUT).read_text())
+    fresh = wsf_fit.fit()
+    assert saved['nobs'] == fresh['nobs'] and saved['hucs'] == fresh['hucs']
+    assert abs(saved['rsquared'] - fresh['rsquared']) < 1e-9
+
+
 def test_meilin_regression_runs_unchanged_and_highlights_watershed():
     from src.dashboard_website.extras import wsf_regression_figure, wsf_regression_results
     fit = wsf_regression_results()

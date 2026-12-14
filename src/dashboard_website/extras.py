@@ -358,37 +358,13 @@ def trend_figure(data, selection):
 # Panel C: Meilin Scott's water-scarcity regression (her code, run unchanged)
 # --------------------------------------------------------------------------
 
-def _fit_wsf_regression():
-    """Runs in a short-lived child process: calls Meilin's function and returns plain numbers.
-    Her module loads matplotlib, seaborn and statsmodels (about 135 MB); doing it in a child
-    process frees that memory again, which matters on Render's 512 MB free plan."""
-    import tempfile
-    from src.model.water.wsf_regression import run_wsf_regression    # Meilin Scott's function, unchanged
-    root = Path(__file__).resolve().parents[2]
-    table1, table3 = root / 'data/reference/siddik/table1.csv', root / 'data/reference/siddik/table3.csv'
-    model = run_wsf_regression(table1, table3, output_path=Path(tempfile.gettempdir()) / 'wsf_regression.png')
-    # Same merge her function does, only to know which watershed each fitted row is (for highlighting).
-    t1 = pd.read_csv(table1, header=2)[['HUC8 Subbasin', 'Characterization Factor']].rename(columns={'HUC8 Subbasin': 'HUC8'})
-    merged = pd.read_csv(table3).merge(t1, on='HUC8', how='inner')
-    hucs = merged.loc[model.model.data.row_labels, 'HUC8'].astype(int).astype(str).str.zfill(8).tolist()
-    return {'observed': list(map(float, model.model.endog)), 'predicted': list(map(float, model.fittedvalues)),
-            'hucs': hucs, 'params': {k: float(v) for k, v in model.params.items()},
-            'pvalues': {k: float(v) for k, v in model.pvalues.items()},
-            'rsquared': float(model.rsquared), 'nobs': int(model.nobs)}
-
-
 @lru_cache(maxsize=1)
 def wsf_regression_results():
-    """Fit Meilin's model once per server start (in a child process) and keep the numbers."""
+    """Numbers from the water-scarcity regression, saved by wsf_fit.py.
+    Reading a saved file keeps Render under its 512 MB limit: fitting on the
+    server loads statsmodels, seaborn and matplotlib and ran out of memory."""
     import json
-    import subprocess
-    import sys
-    root = Path(__file__).resolve().parents[2]
-    code = ('import json; from src.dashboard_website.extras import _fit_wsf_regression; '
-            'print("WSF_JSON" + json.dumps(_fit_wsf_regression()))')
-    run = subprocess.run([sys.executable, '-c', code], cwd=root, capture_output=True, text=True, timeout=300, check=True)
-    line = [l for l in run.stdout.splitlines() if l.startswith('WSF_JSON')][-1]
-    return json.loads(line[len('WSF_JSON'):])
+    return json.loads((Path(__file__).with_name('wsf_regression_fit.json')).read_text())
 
 
 def wsf_regression_figure(selection):

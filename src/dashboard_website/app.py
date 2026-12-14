@@ -104,8 +104,8 @@ def create_app(data=None, *, presentation=False):
         html.Section(className='temporal-panel team-model', children=[
             html.Div('TEAM MODEL', className='eyebrow'),
             dcc.Graph(id='wsf-model', config={'displaylogo': False}),
-            html.P('Runs run_wsf_regression() from src/model/water/wsf_regression.py unchanged, on the Siddik et al. (2021) '
-                   'tables in the repo. Pick a watershed on the map to highlight it.', className='note')]),
+            html.P('Results of run_wsf_regression() from src/model/water/wsf_regression.py, run unchanged on the Siddik et al. (2021) '
+                   'tables in the repo (saved by wsf_fit.py). Pick a watershed on the map to highlight it.', className='note')]),
         html.Footer([
             html.P('Scenario-based screening estimates. Population measures proximity only. Watersheds retain their full boundaries across state lines.'),
             html.P('NASA SSP2-4.5 provides external projected climate context. Intermediate Aqueduct years are interpolated screening values.'),

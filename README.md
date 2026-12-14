@@ -17,6 +17,20 @@ to investigate current and future data center resource demands.
 - Hypothetical facility predictions and uncertainty estimates.
 - Interactive geographic dashboards.
 
+### Dashboard website
+
+Live site: https://datacentersimulation.onrender.com (the first load can take about a minute).
+
+![California view of the dashboard: watersheds coloured by community-resource pressure, data center sites, and 2030 vs 2023 bars](docs/images/dashboard_california_example.png)
+
+California, 2030, central scenario.
+
+How to use it:
+- Pick a scenario and year at the top, or press ▶ Play years.
+- Click a state, then a watershed or a site dot.
+- To add a data center, tick the box, set the MW and click the map.
+- Use Back to state or Reset to U.S. to go back.
+
 ## Getting Started
 
 Clone the repository and set up your Python environment:

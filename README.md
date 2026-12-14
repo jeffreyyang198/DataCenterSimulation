@@ -17,21 +17,18 @@ to investigate current and future data center resource demands.
 - Hypothetical facility predictions and uncertainty estimates.
 - Interactive geographic dashboards.
 
-### Example: the dashboard website
+### Dashboard website
 
-![California view of the dashboard website: watersheds coloured by community-resource pressure (CRPI), modeled data center sites, a hypothetical site being placed near San Jose, and temperature, electricity and water bars comparing 2030 with 2023](docs/images/dashboard_california_example.png)
+Live site: https://datacentersimulation.onrender.com (the first load can take about a minute).
 
-*California, 2030, central scenario.*
+![California view of the dashboard: watersheds coloured by community-resource pressure, data center sites, and 2030 vs 2023 bars](docs/images/dashboard_california_example.png)
 
-**Live:** https://datacentersimulation.onrender.com (the first load can take about a minute).
+California, 2030, central scenario.
 
-**How to use it**
-- Pick a scenario and a year at the top.
-- Press ▶ Play years to step through 2023–2030.
-- Click a state to zoom in.
-- Click a watershed to see its numbers.
-- Click a site dot to see that data center.
-- To add a data center, tick the box, set the power in MW and click the map.
+How to use it:
+- Pick a scenario and year at the top, or press ▶ Play years.
+- Click a state, then a watershed or a site dot.
+- To add a data center, tick the box, set the MW and click the map.
 - Use Back to state or Reset to U.S. to go back.
 
 ## Getting Started

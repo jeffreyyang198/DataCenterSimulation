@@ -1,7 +1,15 @@
-"""Diya's copy of the dashboard. Launch with python3 -m src.dashboard_my_copy.app
+"""The dashboard website (live at https://datacentersimulation.onrender.com).
 
-Same as src/dashboard plus: play button, resource bars, scenario comparison
-and a hypothetical-site panel (see extras.py).
+Launch locally with python3 -m src.dashboard_website.app
+
+Started on 2026-11-18 as a copy of Yeritmary Rodriguez Delgado's dashboard
+(src/dashboard, unchanged). Added in this folder: play button, resource bars,
+scenario comparison, "Add a new data center" tool (extras.py), map fixes and
+the Render deployment.
+
+Author (this folder's additions): Diya Patidar
+Built from: src/dashboard by Yeritmary Rodriguez Delgado
+Human reviewer: Diya Patidar
 """
 import os
 from pathlib import Path
@@ -69,22 +77,35 @@ def create_app(data=None, *, presentation=False):
             html.Aside(className='detail-panel bars-panel', children=[
                 dcc.Graph(id='resource-bars', config={'displaylogo': False})]),
         ]),
+        # Panel B: whole 2023-2030 path for whatever is selected (U.S., state, watershed or site).
+        html.Section(className='temporal-panel', children=[dcc.Graph(id='trend', config={'displaylogo': False})]),
         html.Section(id='summary', className='detail-panel summary-wide'),
         html.Section(className='temporal-panel', children=[
             dcc.Graph(id='scenario-compare', config={'displaylogo': False}),
             html.P('Within a scenario every site grows at the same EPRI rate, so the electricity lines differ only in size '
                    'between states; water stress and CO₂ rates are where locations differ.', className='note')]),
+        # Diya's copy: the hypothetical-site box is the highlight of the project, so it
+        # gets a subheading-sized title and a badge (styled in assets/dashboard.css).
         html.Section(className='whatif-panel', children=[
+            html.Div(className='whatif-head', children=[
+                html.H2([html.Span('+', className='whatif-icon'), 'Add a new data center'], className='whatif-title'),
+                html.Span('Try it: tick the box, then click the map', className='whatif-badge')]),
             html.Div(className='whatif-controls', children=[
-                html.Label('HYPOTHETICAL SITE'),
                 dcc.Checklist(id='place-mode', options=[{'label': ' Place a hypothetical site (click the map)', 'value': 'on'}], value=[]),
-                html.Label('AVERAGE FACILITY POWER (MW)', htmlFor='mw'),
-                dcc.Input(id='mw', type='number', min=1, max=3000, step=1, value=100, debounce=True),
+                html.Div(className='whatif-mw', children=[
+                    html.Label('AVERAGE FACILITY POWER (MW)', htmlFor='mw'),
+                    dcc.Input(id='mw', type='number', min=1, max=3000, step=1, value=100, debounce=True)]),
                 html.Button('Remove hypothetical site', id='clear-hypo', n_clicks=0)]),
             html.Div(id='whatif', className='whatif-result')]),
         html.Section(className='temporal-panel', children=[html.Div(className='chart-controls', children=[
             html.H2('2023–2030 trajectory'), dcc.Dropdown(id='temporal-metric', options=[{'label': label, 'value': key} for key, (label, _) in TEMPORAL.items()],
                 value='projected_energy_mwh', clearable=False)]), dcc.Graph(id='temporal', config={'displaylogo': False})]),
+        # Panel C: Meilin Scott's water-scarcity regression; the selected watershed is highlighted.
+        html.Section(className='temporal-panel team-model', children=[
+            html.Div('TEAM MODEL', className='eyebrow'),
+            dcc.Graph(id='wsf-model', config={'displaylogo': False}),
+            html.P('Results of run_wsf_regression() from src/model/water/wsf_regression.py, run unchanged on the Siddik et al. (2021) '
+                   'tables in the repo (saved by wsf_fit.py). Pick a watershed on the map to highlight it.', className='note')]),
         html.Footer([
             html.P('Scenario-based screening estimates. Population measures proximity only. Watersheds retain their full boundaries across state lines.'),
             html.P('NASA SSP2-4.5 provides external projected climate context. Intermediate Aqueduct years are interpolated screening values.'),

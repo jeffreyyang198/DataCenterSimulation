@@ -7,7 +7,7 @@ import pandas as pd
 from dash import Input, Output, State, ctx, html, no_update
 
 from .data import PAIRS, full_watersheds
-from .extras import hypothetical_panel, resource_bars, scenario_figure
+from .extras import hypothetical_panel, resource_bars, scenario_figure, trend_figure, wsf_regression_figure
 from .formatting import HOTSPOTS, METRICS, TEMPORAL, effective_metric, number
 from .maps import map_figure, temporal_figure
 
@@ -190,6 +190,7 @@ def register_callbacks(app, data):
                   Output('huc-select', 'options'), Output('site-select', 'options'), Output('shell', 'className'),
                   Output('year-indicator', 'children'), Output('back', 'disabled'), Output('clear-site', 'disabled'),
                   Output('resource-bars', 'figure'), Output('scenario-compare', 'figure'), Output('whatif', 'children'),
+                  Output('trend', 'figure'), Output('wsf-model', 'figure'),
                   Input('selection', 'data'), Input('temporal-metric', 'value'), Input('presentation', 'value'),
                   Input('hypo', 'data'), Input('place-mode', 'value'), Input('mw', 'value'))
     def render(selection, temporal_metric, presentation, hypo, place_mode, mw):
@@ -227,7 +228,8 @@ def register_callbacks(app, data):
                 'dashboard presentation' if selection['projector'] else 'dashboard',
                 str(year), not bool(state and huc), not bool(selection.get('selected_site')),
                 resource_bars(data, selection), scenario_figure(data, selection),
-                hypothetical_panel(data, hypo, mw, year, scenario, placing, state))
+                hypothetical_panel(data, hypo, mw, year, scenario, placing, state),
+                trend_figure(data, selection), wsf_regression_figure(selection))
 
     @app.callback(Output('hypo', 'data'), Input('map', 'clickData'), Input('clear-hypo', 'n_clicks'),
                   State('place-mode', 'value'), State('selection', 'data'), prevent_initial_call=True)

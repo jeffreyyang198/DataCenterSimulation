@@ -21,9 +21,9 @@ be within MAX_REFERENCE_KM of one of them. Population is not estimated (the
 tract data were only gathered around existing sites).
 
 Author: Diya Patidar
-AI-assisted: yes (to be reviewed by Diya Patidar)
 """
 from functools import lru_cache
+from pathlib import Path
 import math
 
 import numpy as np
@@ -53,7 +53,7 @@ COMPLETE_FIELDS = ['projected_energy_mwh', *RATE_FIELDS, 'temperature_mean_c', '
 
 
 # --------------------------------------------------------------------------
-# Pure calculations (tests/test_dashboard_my_copy.py)
+# Pure calculations (tests/test_dashboard_website.py)
 # --------------------------------------------------------------------------
 
 def distance_km(lat1, lon1, lats, lons):
@@ -140,9 +140,17 @@ def estimate_hypothetical(data, hypo, mw, year, scenario):
             'state': state, 'lat': lat, 'lon': lon, 'mw': mw}
 
 
+def _split_number(text):
+    """'11.52 million m³' -> ('11.52M', 'm³'), so a tile shows the number big and the unit small."""
+    parts = text.split(' ')
+    if len(parts) > 2 and parts[1] in ('million', 'billion'):
+        return parts[0] + parts[1][0].upper(), ' '.join(parts[2:])
+    return parts[0], ' '.join(parts[1:])
+
+
 def hypothetical_panel(data, hypo, mw, year, scenario, placing, state):
     eligible = eligible_states(data)
-    head = [html.H2('What if a new data center were built here?'),
+    head = [html.H3('What it would use at this spot'),  # panel title now lives in app.py
             html.P('Hypothetical facility · not a real or planned site. Electricity is fixed by the size you '
                    'choose; CO₂ and water use the per-MWh rates of the nearest modeled site.', className='note')]
     if not hypo:
@@ -158,20 +166,24 @@ def hypothetical_panel(data, hypo, mw, year, scenario, placing, state):
     if 'error' in result:
         return head + [html.P(result['error'])]
     ref_name = data.site_identity.loc[result['reference_site'], 'site_name']
+    # The four headline results get big tiles; everything else goes in the list below them.
+    tiles = [('Electricity per year', number(result['projected_energy_mwh'], 'MWh'),
+              f"{result['state_share'] * 100:.1f}% of {result['state']} data-center electricity"),
+             ('CO₂ per year', number(result['annual_co2_metric_tonnes'], 'tonnes CO₂'), 'from the local power grid'),
+             ('Water footprint per year', number(result['annual_water_footprint_m3'], 'm³'), 'direct + at the power plants'),
+             ('Scarcity-weighted water', number(result['annual_water_scarcity_footprint_m3_eq'], 'm³-eq'),
+              f"local water stress {number(result['aqueduct_water_stress'], 'ratio')}")]
     rows = [('Location', f"{result['lat']:.3f}, {result['lon']:.3f} ({result['state']})"),
             ('Average facility power', f"{mw:,.0f} MW"),
-            ('Electricity', number(result['projected_energy_mwh'], 'MWh')),
-            ('Share of state data-center electricity', f"{result['state_share'] * 100:.1f}%"),
-            ('Compared with the median modeled site', f"{result['projected_energy_mwh'] / result['median_site_mwh']:.1f}×"),
-            ('Annual CO₂', number(result['annual_co2_metric_tonnes'], 'tonnes CO₂')),
+            ('Compared with the median modeled site', f"{result['projected_energy_mwh'] / result['median_site_mwh']:.1f}× larger"),
             ('Direct water demand', number(result['annual_direct_water_m3'], 'm³')),
-            ('Water footprint · direct + indirect', number(result['annual_water_footprint_m3'], 'm³')),
-            ('Scarcity-weighted water footprint', number(result['annual_water_scarcity_footprint_m3_eq'], 'm³-eq')),
-            ('Aqueduct water stress (nearest site)', number(result['aqueduct_water_stress'], 'ratio')),
             ('NASA mean temperature (nearest site)', number(result['temperature_mean_c'], '°C')),
             ('Nearby population', 'Not estimated for hypothetical sites'),
             ('Rates borrowed from', f"{ref_name if pd.notna(ref_name) else result['reference_site']} · {result['reference_km']:.0f} km away")]
-    return head + [html.H3(f'{year} · {scenario.replace("_", " ")}'),
+    return head + [html.H3(f'{year} · {scenario.replace("_", " ")} scenario'),
+                   html.Div([html.Div([html.Span(label), html.Strong(big), html.Em(unit), html.Small(sub)], className='whatif-tile')
+                             for label, (big, unit), sub in ((l, _split_number(v), sub) for l, v, sub in tiles)],
+                            className='whatif-tiles'),
                    html.Dl([x for label, value in rows for x in (html.Dt(label), html.Dd(value))], className='metrics-list')]
 
 
@@ -205,14 +217,14 @@ def selection_series(data, selection, scenario):
     for year in range(2023, 2031):
         if site:
             v = data.annual_lookup[(year, scenario)].loc[site]
-            temp = v.temperature_mean_c
+            temp, stress = v.temperature_mean_c, v.aqueduct_water_stress
         elif huc:
             v = data.huc_lookup[(year, scenario)].loc[huc]
-            temp = v.get('median_temperature_mean_c', np.nan)
+            temp, stress = v.get('median_temperature_mean_c', np.nan), v.get('median_aqueduct_water_stress', np.nan)
         else:
             v = data.aggregate_lookup[(state, year, scenario)]
-            temp = v['median_temperature_mean_c']
-        rows.append({'year': year, 'temperature': temp,
+            temp, stress = v['median_temperature_mean_c'], v.get('median_aqueduct_water_stress', np.nan)
+        rows.append({'year': year, 'temperature': temp, 'stress': stress,
                      'electricity': v['projected_energy_mwh'],
                      'water': v['annual_water_footprint_m3'],
                      'scarcity': v['annual_water_scarcity_footprint_m3_eq'],
@@ -226,7 +238,8 @@ def scope_name(data, selection):
         name = data.site_identity.loc[site, 'site_name']
         return name if pd.notna(name) else site
     if huc:
-        return f'HUC8 {huc}'
+        name = data.huc_names.get(huc) if hasattr(data.huc_names, 'get') else None
+        return f'{name} (HUC8 {huc})' if isinstance(name, str) and name else f'HUC8 {huc}'
     return data.state_names.get(state, 'United States')
 
 
@@ -262,7 +275,8 @@ def resource_bars(data, selection):
                              'font': {'size': 15}},
                       template='plotly_white', height=640, showlegend=False,
                       margin={'l': 40, 'r': 10, 't': 90, 'b': 30},
-                      font={'family': 'Arial, sans-serif', 'color': INK})
+                      font={'family': 'Arial, sans-serif', 'color': INK, 'size': 14},
+                      uniformtext={'minsize': 12, 'mode': 'show'})  # bar labels stay readable
     return fig
 
 
@@ -280,12 +294,106 @@ def scenario_figure(data, selection):
         for col, key, unit in [(2, 'scarcity', 'm³-eq'), (3, 'co2', 'tonnes CO₂')]:
             value = series.loc[year, key]
             fig.add_trace(go.Bar(x=[label], y=[value], marker_color=colour, showlegend=False,
-                                 text=[number(value, unit)], textposition='outside', cliponaxis=False,
-                                 hoverinfo='skip'), row=1, col=col)
+                                 # long labels ('163.85 million m³-eq') go on two lines so neighbours don't overlap
+                                 text=[number(value, unit).replace(' million ', ' M<br>')], textposition='outside', cliponaxis=False,
+                                 textfont={'size': 13}, hoverinfo='skip'), row=1, col=col)
     fig.add_vline(x=year, line_dash='dot', line_color=ORANGE, row=1, col=1)
     fig.update_layout(title=f'{scope_name(data, selection)} · three screening scenarios',
                       template='plotly_white', height=360, legend={'orientation': 'h', 'y': -0.15},
                       margin={'l': 55, 'r': 20, 't': 70, 'b': 40},
-                      font={'family': 'Arial, sans-serif', 'color': INK})
+                      font={'family': 'Arial, sans-serif', 'color': INK, 'size': 14},
+                      uniformtext={'minsize': 12, 'mode': 'show'})  # bar labels stay readable
     fig.update_xaxes(dtick=1, row=1, col=1)
+    return fig
+
+
+# --------------------------------------------------------------------------
+# Panel B: the whole 2023-2030 path for the current selection
+# --------------------------------------------------------------------------
+
+def trend_figure(data, selection):
+    """Electricity and water footprint as a band across the three scenarios (central line on top),
+    plus water stress and temperature, which are the only inputs that change by year.
+    Follows the selection: U.S., state, watershed or site."""
+    year = int(selection['selected_year'])
+    series = {scenario: selection_series(data, selection, scenario) for scenario in PAIRS}
+    fig = make_subplots(rows=1, cols=3, horizontal_spacing=0.08, specs=[[{}, {}, {'secondary_y': True}]],
+                        subplot_titles=['Electricity (TWh)', 'Water footprint (million m³)', 'Water stress and temperature'])
+    years = list(range(2023, 2031))
+    for col, key in [(1, 'electricity'), (2, 'water')]:
+        low, high = series['lower_pressure'][key] / 1e6, series['higher_pressure'][key] / 1e6
+        mid = series[selection['selected_scenario']][key] / 1e6
+        # Shaded band = lower to higher scenario (two invisible edge lines, filled between).
+        fig.add_trace(go.Scatter(x=years, y=high.values, mode='lines', line={'width': 0}, showlegend=False, hoverinfo='skip'), row=1, col=col)
+        fig.add_trace(go.Scatter(x=years, y=low.values, mode='lines', fill='tonexty', fillcolor='rgba(34,107,122,.18)',
+                                 line={'width': 0}, name='Lower–higher scenario range', showlegend=col == 1, hoverinfo='skip'), row=1, col=col)
+        fig.add_trace(go.Scatter(x=years, y=mid.values, mode='lines+markers', line={'color': TEAL, 'width': 3},
+                                 name=f'Selected scenario ({SCENARIO_LABELS[selection["selected_scenario"]]})', showlegend=col == 1,
+                                 hovertemplate='%{x}: %{y:,.3f}<extra></extra>'), row=1, col=col)
+        if pd.notna(mid.loc[2023]) and mid.loc[2023] and pd.notna(mid.loc[2030]):
+            fig.add_annotation(x=2030, y=mid.loc[2030], text=f'{(mid.loc[2030] / mid.loc[2023] - 1) * 100:+.0f}%',
+                               showarrow=False, xanchor='left', xshift=6, font={'color': TEAL, 'size': 14}, row=1, col=col)
+    chosen = series[selection['selected_scenario']]
+    # Aqueduct codes "extremely high, open-ended" as a huge number; that is not a ratio, so it is not plotted.
+    stress = chosen.stress.where(chosen.stress < 100)
+    fig.add_trace(go.Scatter(x=years, y=stress.values, mode='lines+markers', line={'color': BLUE, 'width': 3},
+                             name='Water stress (Aqueduct)', hovertemplate='%{x}: %{y:.2f}<extra></extra>'),
+                  row=1, col=3, secondary_y=False)
+    fig.add_trace(go.Scatter(x=years, y=chosen.temperature.values, mode='lines+markers',
+                             line={'color': ORANGE, 'width': 3, 'dash': 'dot'}, name='Temperature (NASA, °C)',
+                             hovertemplate='%{x}: %{y:.1f} °C<extra></extra>'), row=1, col=3, secondary_y=True)
+    for col in (1, 2, 3):
+        fig.add_vline(x=year, line_dash='dot', line_color=MUTED, row=1, col=col)
+    fig.update_yaxes(title_text='stress ratio', row=1, col=3, secondary_y=False)
+    fig.update_yaxes(title_text='°C', tickformat='.1f', row=1, col=3, secondary_y=True)
+    fig.update_xaxes(dtick=1, range=[2022.6, 2030.9])
+    fig.update_layout(title=f'{scope_name(data, selection)} · 2023–2030 · band = range across the three scenarios',
+                      template='plotly_white', height=430, legend={'orientation': 'h', 'y': -0.2},
+                      margin={'l': 55, 'r': 45, 't': 80, 'b': 60},
+                      font={'family': 'Arial, sans-serif', 'color': INK, 'size': 14})
+    return fig
+
+
+# --------------------------------------------------------------------------
+# Panel C: Meilin Scott's water-scarcity regression (her code, run unchanged)
+# --------------------------------------------------------------------------
+
+@lru_cache(maxsize=1)
+def wsf_regression_results():
+    """Numbers from the water-scarcity regression, saved by wsf_fit.py.
+    Reading a saved file keeps Render under its 512 MB limit: fitting on the
+    server loads statsmodels, seaborn and matplotlib and ran out of memory."""
+    import json
+    return json.loads((Path(__file__).with_name('wsf_regression_fit.json')).read_text())
+
+
+def wsf_regression_figure(selection):
+    fit = wsf_regression_results()
+    hucs = fit['hucs']
+    observed, predicted = np.array(fit['observed']), np.array(fit['predicted'])
+    fig = make_subplots(rows=1, cols=2, column_widths=[0.6, 0.4], horizontal_spacing=0.1,
+                        subplot_titles=['Observed vs predicted (each dot = one watershed)', 'What drives the prediction'],
+                        specs=[[{}, {'type': 'table'}]])
+    fig.add_trace(go.Scatter(x=observed, y=predicted, mode='markers', marker={'size': 6, 'color': TEAL, 'opacity': .45},
+                             customdata=hucs, name='Watersheds',
+                             hovertemplate='HUC8 %{customdata}<br>observed %{x:.1f}<br>predicted %{y:.1f}<extra></extra>'), row=1, col=1)
+    edge = [float(min(observed.min(), predicted.min())), float(max(observed.max(), predicted.max()))]
+    fig.add_trace(go.Scatter(x=edge, y=edge, mode='lines', line={'color': ORANGE, 'dash': 'dash'}, name='Perfect prediction'), row=1, col=1)
+    huc = selection.get('selected_huc8')
+    if huc in hucs:                                  # highlight the watershed picked on the map
+        i = hucs.index(huc)
+        fig.add_trace(go.Scatter(x=[observed[i]], y=[predicted[i]], mode='markers',
+                                 marker={'size': 16, 'color': HYPO_COLOR, 'line': {'color': 'white', 'width': 2}},
+                                 name=f'Selected watershed (HUC8 {huc})'), row=1, col=1)
+    names = {'const': 'Intercept', 'WF_1MW_DC': 'Water footprint (1 MW)', 'CF_1MW_DC': 'Carbon footprint (1 MW)',
+             'Characterization Factor': 'Water scarcity factor'}
+    fig.add_trace(go.Table(header={'values': ['Input', 'Coefficient', 'p-value'], 'fill_color': '#e8f0ef', 'font': {'size': 14}},
+                           cells={'values': [[names.get(k, k) for k in fit['params']], [f'{v:,.3f}' for v in fit['params'].values()],
+                                             [f'{v:.3g}' for v in fit['pvalues'].values()]], 'height': 30, 'font': {'size': 14}}), row=1, col=2)
+    fig.update_xaxes(title_text='Observed scarcity-weighted water (1 MW site)', row=1, col=1)
+    fig.update_yaxes(title_text='Predicted', row=1, col=1)
+    fig.update_layout(title=f'Water-scarcity regression · OLS on {fit["nobs"]:,} watersheds · R² = {fit["rsquared"]:.2f}',
+                      template='plotly_white', height=470, legend={'orientation': 'h', 'y': -0.2},
+                      margin={'l': 60, 'r': 30, 't': 80, 'b': 70},
+                      font={'family': 'Arial, sans-serif', 'color': INK, 'size': 14})
     return fig

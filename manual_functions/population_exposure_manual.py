@@ -122,12 +122,22 @@ def coverage_fraction(overlap_areas_m2: list[float], radius_m: float) -> float:
     Returns:
         float: Fraction of the buffer covered by tracts, between 0 and 1.
     """
+    for overlap in overlap_areas_m2:
+        if not math.isfinite(overlap) or overlap < 0:
+            raise ValueError("Overlap area can't be negative or missing")
+
     covered = sum(overlap_areas_m2)
     circle = buffer_area(radius_m)
+    fraction = covered / circle
 
-    # Floating point can push the sum a hair over the circle area when the
-    # tracts tile it completely, so I cap the reported fraction at 1.
-    return min(covered / circle, 1.0)
+    # More than the whole circle means a tract piece was counted twice, which
+    # would also inflate the population, so I raise instead of capping.
+    # The 0.1% margin only allows for rounding when tracts tile the circle.
+    if fraction > 1.001:
+        raise ValueError("Overlaps add up to more than the circle; "
+                         "a tract was probably counted twice")
+
+    return min(fraction, 1.0)
 
 
 # adjust_for_temperature()

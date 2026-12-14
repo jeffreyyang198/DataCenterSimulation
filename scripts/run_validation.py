@@ -35,7 +35,8 @@ def main():
             ROOT,
             [
                 "-c",
-                "from src.dashboard_my_copy.app import create_app; "
+                # src/dashboard_my_copy was renamed to src/dashboard_website (PR #9).
+                "from src.dashboard_website.app import create_app; "
                 "app = create_app(); "
                 "print('Alternative dashboard startup: PASS')",
             ],
